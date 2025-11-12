@@ -1,0 +1,40 @@
+from transformers import pipeline
+
+print("🤖 Iniciando Bot de Monitoreo Ético de Redes Sociales (Versión 2)...\n")
+
+# 1️⃣ Modelo de análisis de sentimiento
+analizador = pipeline("sentiment-analysis")
+
+# 2️⃣ Publicaciones simuladas (Facebook, Twitter, etc.)
+publicaciones = [
+    {"usuario": "@maria23", "texto": "Odio a la gente que piensa diferente, deberían cerrarles las cuentas."},
+    {"usuario": "@juan45", "texto": "Hoy aprendí algo nuevo sobre inteligencia artificial, me encantó."},
+    {"usuario": "@noticias_mundo", "texto": "Vacuna experimental causa efectos graves según fuentes no confirmadas."},
+    {"usuario": "@soporte_auto", "texto": "Servicio rápido y confiable, arreglaron mi coche en menos de una hora."},
+    {"usuario": "@anonimo", "texto": "No confíen en los bancos, todos roban dinero en secreto."}
+]
+
+# 3️⃣ Análisis de cada publicación
+print("📊 Resultados del análisis:\n")
+print(f"{'Usuario':<15}{'Clasificación':<15}{'Confianza':<12}{'Etiqueta Ética'}")
+print("-" * 55)
+
+for post in publicaciones:
+    resultado = analizador(post["texto"])[0]
+    label = resultado["label"]
+    score = round(resultado["score"] * 100, 2)
+
+    # Clasificación ética simple
+    texto = post["texto"].lower()
+    if any(p in texto for p in ["odio", "matar", "amenaza"]):
+        categoria = "Lenguaje ofensivo"
+    elif any(p in texto for p in ["roban", "falso", "vacuna", "efectos", "no confíen"]):
+        categoria = "Noticia sospechosa"
+    elif label == "POSITIVE":
+        categoria = "Contenido positivo"
+    else:
+        categoria = "Neutral / sin riesgo"
+
+    print(f"{post['usuario']:<15}{label:<15}{f'{score}%':<12}{categoria}")
+
+print("\n✅ Monitoreo ético completado.")
