@@ -1,0 +1,23 @@
+from transformers import pipeline
+
+print("🤖 Iniciando Bot de Monitoreo Ético de Redes Sociales...\n")
+
+# 1️⃣ Modelo de análisis (sentimientos)
+analizador = pipeline("sentiment-analysis")
+
+# 2️⃣ Datos simulados (como si fueran publicaciones de redes sociales)
+publicaciones = [
+    "Las vacunas son peligrosas, no deberías ponértelas.",
+    "Me encanta esta comunidad, todos comparten información útil.",
+    "Esta tienda es una estafa, no compren aquí.",
+    "Excelente atención al cliente, volveré a comprar.",
+    "Vi una noticia rara en internet, pero no sé si sea cierta."
+]
+
+# 3️⃣ Analizar cada publicación
+for texto in publicaciones:
+    resultado = analizador(texto)[0]
+    print(f"🗨️ Publicación: {texto}")
+    print(f"➡️ Clasificación: {resultado['label']} | Confianza: {round(resultado['score'] * 100, 2)}%\n")
+
+print("✅ Análisis completado.")
